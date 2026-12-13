@@ -170,3 +170,32 @@ Currently available translations:
 
 ## License
 [MIT](https://github.com/omkarkumbhar47/ledgerly/blob/master/LICENSE)
+
+
+
+Ledgerly is **already running** at [http://127.0.0.1:8080](http://127.0.0.1:8080). Don’t start another copy while it’s running; port 8080 is in use.
+
+To start it again later on Windows:
+
+1. Open PowerShell in the project:
+   ```powershell
+   cd "D:\1. PROJECTS\Ledgerly"
+   ```
+2. On the first run, install frontend dependencies and build the current UI:
+   ```powershell
+   npm ci
+   npm run build
+   ```
+3. Create a local config copy:
+   ```powershell
+   Copy-Item .\conf\ezbookkeeping.ini "$env:TEMP\ledgerly-local.ini"
+   notepad "$env:TEMP\ledgerly-local.ini"
+   ```
+   In that copy, set `http_addr = 127.0.0.1`, `static_root_path = dist`, and set `secret_key` to a long random value. Leave the database path as-is to use the existing local database.
+4. Start the server:
+   ```powershell
+   go run . --conf-path "$env:TEMP\ledgerly-local.ini" server run
+   ```
+5. Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Stop the foreground server with **Ctrl+C**.
+
+The repository’s default config is at `conf/ezbookkeeping.ini`; use the local copy rather than changing it.
